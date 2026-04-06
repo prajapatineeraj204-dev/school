@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Brightwood Academy | Modern School</title>
+  <!-- Bootstrap 5 CSS + Icons + Google Fonts -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <!-- AOS Library for smooth scroll animations (optional but nice) -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    * {
+      font-family: 'Inter', sans-serif;
+    }
+    body {
+      background-color: #fefefe;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+    /* Navbar */
+    .navbar-brand {
+      font-weight: 800;
+      font-size: 1.8rem;
+      letter-spacing: -0.5px;
+      color: #0a3e6d !important;
+    }
+    .nav-link {
+      font-weight: 500;
+      color: #1f3b4c !important;
+      transition: 0.2s;
+    }
+    .nav-link:hover {
+      color: #2c7da0 !important;
+      transform: translateY(-2px);
+    }
+    .btn-apply-nav {
+      background: #0a3e6d;
+      color: white;
+      border-radius: 30px;
+      padding: 8px 22px;
+      font-weight: 600;
+    }
+    .btn-apply-nav:hover {
+      background: #2c7da0;
+      transform: scale(1.02);
+    }
+    /* Hero */
+    .hero-section {
+      background: linear-gradient(135deg, #eef6fc 0%, #d9e9f5 100%);
+      padding: 70px 0 80px;
+    }
+    .hero-title {
+      font-size: 3rem;
+      font-weight: 800;
+      color: #0a3e6d;
+    }
+    .btn-apply {
+      background: #0a3e6d;
+      color: white;
+      border-radius: 40px;
+      padding: 12px 32px;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+    .btn-apply:hover {
+      background: #2c7da0;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    /* Highlight cards */
+    .highlight-card {
+      background: white;
+      border-radius: 28px;
+      padding: 25px 15px;
+      text-align: center;
+      box-shadow: 0 12px 25px rgba(0,0,0,0.05);
+      transition: 0.3s;
+      height: 100%;
+    }
+    .highlight-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 30px rgba(0,0,0,0.1);
+    }
+    .highlight-icon {
+      font-size: 3rem;
+      color: #2c7da0;
+      margin-bottom: 20px;
+    }
+    /* Section titles */
+    .section-title {
+      font-weight: 700;
+      font-size: 2.2rem;
+      color: #0a3e6d;
+      position: relative;
+      margin-bottom: 2rem;
+    }
+    .section-title:after {
+      content: '';
+      display: block;
+      width: 70px;
+      height: 4px;
+      background: #2c7da0;
+      margin-top: 12px;
+      border-radius: 5px;
+    }
+    /* Notice board */
+    .notice-board {
+      background: #fff7e5;
+      border-left: 8px solid #f4a261;
+      border-radius: 24px;
+      padding: 1.5rem;
+    }
+    .notice-list {
+      max-height: 280px;
+      overflow-y: auto;
+    }
+    .notice-item {
+      border-bottom: 1px solid #ffe0b5;
+      padding: 12px 0;
+    }
+    /* Testimonials */
+    .testimonial-card {
+      background: #ffffff;
+      border-radius: 32px;
+      padding: 1.8rem;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.03);
+      transition: 0.2s;
+      border: 1px solid #e9ecef;
+    }
+    /* footer */
+    .footer {
+      background: #0a2f44;
+      color: #eef2f5;
+      padding: 40px 0 20px;
+    }
+    .social-icons a {
+      color: white;
+      font-size: 1.5rem;
+      margin-right: 20px;
+      transition: 0.2s;
+    }
+    .social-icons a:hover {
+      color: #ffb347;
+      transform: scale(1.1);
+    }
+    /* gallery image grid */
+    .gallery-img {
+      border-radius: 20px;
+      overflow: hidden;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+    .gallery-img img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      transition: 0.4s;
+    }
+    .gallery-img:hover img {
+      transform: scale(1.05);
+    }
+    /* map */
+    .map-frame {
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+    /* forms */
+    .form-control, .form-select {
+      border-radius: 20px;
+      padding: 12px 18px;
+      border: 1px solid #dee2e6;
+    }
+    .btn-submit {
+      background: #0a3e6d;
+      border-radius: 40px;
+      padding: 12px 28px;
+      font-weight: 600;
+      color: white;
+    }
+    .btn-submit:hover {
+      background: #1f6392;
+    }
+    /* classes card */
+    .class-card {
+      border-radius: 28px;
+      background: white;
+      transition: 0.2s;
+      border: none;
+      box-shadow: 0 5px 12px rgba(0,0,0,0.05);
+    }
+    .class-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 30px rgba(0,0,0,0.1);
+    }
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: 2.2rem;
+      }
+      .section-title {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ==================== NAVBAR ==================== -->
+<nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top py-2">
+  <div class="container">
+    <a class="navbar-brand" href="#"><i class="fas fa-school me-2"></i>Brightwood Academy</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarMain">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-2">
+        <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#courses">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="#admission">Admission</a></li>
+        <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        <li class="nav-item"><a class="btn btn-apply-nav ms-2" href="#admission">Apply Now</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <!-- ========== HOMEPAGE (Hero + Highlights + Notice + Testimonials) ========== -->
+  <section id="home">
+    <!-- Hero -->
+    <div class="hero-section">
+      <div class="container">
+        <div class="row align-items-center gy-5">
+          <div class="col-lg-6" data-aos="fade-right">
+            <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill mb-3">Excellence in Education Since 1998</span>
+            <h1 class="hero-title">Shape Your Future <br> with Brightwood Academy</h1>
+            <p class="lead mt-3 text-secondary">Empowering young minds with innovative learning, world-class infrastructure, and holistic development.</p>
+            <a href="#admission" class="btn btn-apply mt-3 me-3"><i class="fas fa-pen-fancy me-2"></i>Apply Now</a>
+            <a href="#about" class="btn btn-outline-secondary mt-3 rounded-pill px-4">Explore More</a>
+          </div>
+          <div class="col-lg-6 text-center" data-aos="fade-left">
+            <img src="https://placehold.co/600x400/eef2f3/2c7da0?text=School+Campus" alt="School Hero" class="img-fluid rounded-4 shadow-lg" style="max-height: 380px; object-fit: cover;">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Highlights Cards -->
+    <div class="container mt-5 pt-4">
+      <div class="row g-4">
+        <div class="col-md-4" data-aos="zoom-in-up">
+          <div class="highlight-card"><i class="fas fa-chalkboard-teacher highlight-icon"></i><h4>Smart Classes</h4><p>Digital classrooms with interactive smart boards & e-learning modules.</p></div>
+        </div>
+        <div class="col-md-4" data-aos="zoom-in-up" data-aos-delay="100">
+          <div class="highlight-card"><i class="fas fa-user-graduate highlight-icon"></i><h4>Experienced Teachers</h4><p>Highly qualified faculty with years of expertise and caring approach.</p></div>
+        </div>
+        <div class="col-md-4" data-aos="zoom-in-up" data-aos-delay="200">
+          <div class="highlight-card"><i class="fas fa-futbol highlight-icon"></i><h4>Sports Facilities</h4><p>Indoor/outdoor sports, cricket ground, basketball, and yoga.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notice Board + Testimonials combined section -->
+    <div class="container my-5 py-3">
+      <div class="row g-5">
+        <div class="col-lg-6" data-aos="fade-right">
+          <div class="notice-board">
+            <h4 class="mb-3"><i class="fas fa-bullhorn me-2 text-warning"></i>📢 Notice Board</h4>
+            <div class="notice-list">
+              <div class="notice-item"><i class="fas fa-calendar-alt me-2 text-primary"></i> 15 April - Parent-Teacher Meeting</div>
+              <div class="notice-item"><i class="fas fa-trophy me-2 text-success"></i> Annual Sports Day - 25 April 2025</div>
+              <div class="notice-item"><i class="fas fa-laptop-code me-2 text-info"></i> STEM Workshop registration open</div>
+              <div class="notice-item"><i class="fas fa-book-open me-2 text-secondary"></i> Summer vacation: 15 May to 30 June</div>
+              <div class="notice-item"><i class="fas fa-microphone-alt me-2 text-danger"></i> Inter-School Debate Competition</div>
+              <div class="notice-item"><i class="fas fa-school me-2"></i> New session begins 1st July</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6" data-aos="fade-left">
+          <div class="bg-white rounded-4 shadow-sm p-4">
+            <h4 class="mb-4"><i class="fas fa-quote-left me-2" style="color:#2c7da0"></i> What Parents & Students Say</h4>
+            <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel">
+              <div class="carousel-inner">
+                <div class="carousel-item active">
+                  <div class="testimonial-card"><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i>
+                    <p class="mt-3 fst-italic">“Brightwood has transformed my child's confidence. Teachers are incredibly supportive and academics are top-notch.”</p><h6 class="mt-2">— Mrs. Sharma (Parent)</h6>
+                  </div>
+                </div>
+                <div class="carousel-item">
+                  <div class="testimonial-card"><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i>
+                    <p class="mt-3 fst-italic">“The smart classes and sports facilities are amazing! I’m proud to be a Brightwood student.”</p><h6 class="mt-2">— Aarav Mehta (Class 10)</h6>
+                  </div>
+                </div>
+                <div class="carousel-item">
+                  <div class="testimonial-card"><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star-half-alt text-warning"></i>
+                    <p class="mt-3 fst-italic">“Holistic development with excellent values. The school's vision aligns perfectly with our family goals.”</p><h6 class="mt-2">— Mr. Karthik (Alumni Parent)</h6>
+                  </div>
+                </div>
+              </div>
+              <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev" style="width:5%"><span class="carousel-control-prev-icon bg-dark rounded-circle p-2"></span></button>
+              <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next" style="width:5%"><span class="carousel-control-next-icon bg-dark rounded-circle p-2"></span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ABOUT US PAGE ========== -->
+  <section id="about" class="py-5 bg-light">
+    <div class="container">
+      <div class="text-center mb-5"><h2 class="section-title d-inline-block">About Brightwood</h2></div>
+      <div class="row g-5">
+        <div class="col-md-6" data-aos="fade-up">
+          <h4><i class="fas fa-graduation-cap me-2" style="color:#0a3e6d"></i> School Introduction</h4>
+          <p>Brightwood Academy, established in 1998, is a premier institution dedicated to academic excellence, character building, and innovation. Our sprawling campus and student-centric methodology make learning a joyous journey.</p>
+          <h4 class="mt-4"><i class="fas fa-eye me-2"></i> Mission & Vision</h4>
+          <p><strong>Mission:</strong> To nurture curious, compassionate, and resilient global citizens through experiential learning. <br> <strong>Vision:</strong> Empowering every student to discover their potential and contribute meaningfully to society.</p>
+        </div>
+        <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+          <div class="card border-0 shadow rounded-4 p-4 h-100">
+            <i class="fas fa-chalkboard-user fa-2x mb-3" style="color:#2c7da0"></i>
+            <h4>Principal's Message</h4>
+            <p class="fst-italic">"At Brightwood, we believe education goes beyond textbooks. It is about building character, fostering curiosity, and encouraging creativity. Our dedicated team works tirelessly to create a safe and inspiring environment. I invite you to join us on this transformative journey."</p>
+            <h6 class="mt-2">— Dr. Anjali Krishnamurthy</h6>
+            <small>Principal, Brightwood Academy</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== COURSES / CLASSES (Nursery to 12th) ========== -->
+  <section id="courses" class="py-5">
+    <div class="container">
+      <div class="text-center mb-5"><h2 class="section-title d-inline-block">Our Academic Programs</h2><p class="mt-2 text-secondary">CBSE Curriculum | Classes Nursery to 12th</p></div>
+      <div class="row g-4">
+        <!-- dynamically showing classes from nursery to 12th using JS injection but for simplicity we generate first 8, then rest via loop? We'll combine static + dynamic -->
+        <div id="classesContainer" class="row g-4"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ADMISSION PAGE (Form + Instructions) ========== -->
+  <section id="admission" class="py-5 bg-light">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-5" data-aos="fade-right">
+          <h2 class="section-title">Admission 2025-26</h2>
+          <div class="bg-white p-4 rounded-4 shadow-sm mb-4">
+            <h5><i class="fas fa-clipboard-list me-2"></i> Instructions</h5>
+            <ul class="mt-3">
+              <li>Online registration is mandatory</li>
+              <li>Age criteria: Nursery (3+), Prep (4+), Grade 1 (5.5+)</li>
+              <li>Documents: Birth certificate, Aadhar, previous marksheets</li>
+              <li>Admission test & interaction for classes 1st onward</li>
+              <li>Fees payment after confirmation</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-lg-7" data-aos="fade-left">
+          <div class="card border-0 shadow rounded-4 p-4">
+            <h4>Apply Online</h4>
+            <form id="admissionForm">
+              <div class="row">
+                <div class="col-md-6 mb-3"><input type="text" class="form-control" placeholder="Full Name" id="stdName" required></div>
+                <div class="col-md-6 mb-3"><select class="form-select" id="stdClass"><option>Select Class</option><option>Nursery</option><option>LKG</option><option>UKG</option><option>1st</option><option>2nd</option>...<option>12th</option></select></div>
+                <div class="col-md-6 mb-3"><input type="text" class="form-control" placeholder="Parent Name" id="parentName" required></div>
+                <div class="col-md-6 mb-3"><input type="tel" class="form-control" placeholder="Contact Number" id="contactNo" required></div>
+                <div class="col-12 mb-3"><input type="email" class="form-control" placeholder="Email Address" id="emailAdm"></div>
+                <div class="col-12"><button type="submit" class="btn btn-submit w-100">Submit Application <i class="fas fa-arrow-right ms-2"></i></button></div>
+                <div id="formMessage" class="mt-3 text-success small"></div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== GALLERY PAGE ========== -->
+  <section id="gallery" class="py-5">
+    <div class="container">
+      <h2 class="section-title text-center">Our School Gallery</h2>
+      <div class="row g-4 mt-2">
+        <div class="col-md-4 col-sm-6" data-aos="flip-left"><div class="gallery-img"><img src="https://placehold.co/600x400/dfeef5/2c5f8a?text=Smart+Classroom" alt="Smart Class"></div></div>
+        <div class="col-md-4 col-sm-6" data-aos="flip-left" data-aos-delay="100"><div class="gallery-img"><img src="https://placehold.co/600x400/d9e6f2/2c5f8a?text=Sports+Day" alt="Sports Day"></div></div>
+        <div class="col-md-4 col-sm-6" data-aos="flip-left" data-aos-delay="200"><div class="gallery-img"><img src="https://placehold.co/600x400/cbdde9/2c5f8a?text=Library" alt="Library"></div></div>
+        <div class="col-md-4 col-sm-6" data-aos="flip-left" data-aos-delay="300"><div class="gallery-img"><img src="https://placehold.co/600x400/b0cfdf/2c5f8a?text=Annual+Function" alt="Annual Function"></div></div>
+        <div class="col-md-4 col-sm-6" data-aos="flip-left" data-aos-delay="400"><div class="gallery-img"><img src="https://placehold.co/600x400/a1c4d9/2c5f8a?text=Computer+Lab" alt="Computer Lab"></div></div>
+        <div class="col-md-4 col-sm-6" data-aos="flip-left" data-aos-delay="500"><div class="gallery-img"><img src="https://placehold.co/600x400/8fb3cc/2c5f8a?text=Playground" alt="Playground"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT PAGE + GOOGLE MAP ========== -->
+  <section id="contact" class="py-5 bg-light">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-5" data-aos="fade-up">
+          <h2 class="section-title">Get in Touch</h2>
+          <div class="mb-4"><i class="fas fa-map-marker-alt fa-lg me-3" style="color:#0a3e6d"></i> <strong>Address:</strong> 123, Education Avenue, Greenfields, New Delhi - 110001</div>
+          <div class="mb-4"><i class="fas fa-phone-alt fa-lg me-3" style="color:#0a3e6d"></i> <strong>Phone:</strong> +91 11 4567 8901, +91 98765 43210</div>
+          <div class="mb-4"><i class="fas fa-envelope fa-lg me-3" style="color:#0a3e6d"></i> <strong>Email:</strong> admissions@brightwood.edu.in</div>
+          <div class="social-icons mt-3"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-linkedin-in"></i></a></div>
+        </div>
+        <div class="col-lg-7" data-aos="fade-up" data-aos-delay="100">
+          <div class="map-frame mb-4">
+            <iframe src="https://maps.google.com/maps?q=New%20Delhi%20India&t=&z=13&ie=UTF8&iwloc=&output=embed" width="100%" height="220" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+          </div>
+          <div class="bg-white p-4 rounded-4 shadow-sm">
+            <h5>Send us a message</h5>
+            <form id="contactFormSimple">
+              <div class="row"><div class="col-md-6 mb-3"><input type="text" class="form-control" placeholder="Your Name" id="contactName"></div><div class="col-md-6 mb-3"><input type="email" class="form-control" placeholder="Email" id="contactEmail"></div></div>
+              <div class="mb-3"><textarea class="form-control" rows="3" placeholder="Your Message" id="contactMsg"></textarea></div>
+              <button type="submit" class="btn btn-submit">Send Message <i class="fas fa-paper-plane"></i></button>
+              <div id="contactResponse" class="mt-2 small"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container text-center">
+    <p>&copy; 2025 Brightwood Academy | Shaping Brilliant Minds | All Rights Reserved</p>
+    <div class="mt-2"><small>Follow us: <i class="fab fa-facebook me-2"></i> <i class="fab fa-instagram me-2"></i> <i class="fab fa-youtube"></i></small></div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 800, once: true });
+  
+  // generate Classes (Nursery to 12th)
+  const classNames = ["Nursery", "LKG", "UKG", "1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th", "9th", "10th", "11th", "12th"];
+  const details = ["Play-based learning & activities", "Foundation skills & rhymes", "Early literacy & numeracy", "Basic math & language", "EVS & creative arts", "Science & social intro", "Robotics & computers", "Advanced science & math", "STEM & languages", "AI & coding basics", "Subject specialization", "Career counseling", "Board preparation", "Commerce/Science/Humanities", "College readiness"];
+  const container = document.getElementById('classesContainer');
+  if(container){
+    container.innerHTML = '';
+    classNames.forEach((cls, idx) => {
+      let colDiv = document.createElement('div');
+      colDiv.className = 'col-md-4 col-lg-3';
+      colDiv.setAttribute('data-aos', 'fade-up');
+      colDiv.innerHTML = `<div class="class-card p-3 h-100 rounded-4"><h5 class="fw-bold">${cls}</h5><p class="text-secondary small">${details[idx % details.length]}</p><span class="badge bg-primary bg-opacity-10 text-primary">Enroll Now</span></div>`;
+      container.appendChild(colDiv);
+    });
+  }
+
+  // Admission form submission
+  const admForm = document.getElementById('admissionForm');
+  if(admForm){
+    admForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('stdName').value;
+      const parent = document.getElementById('parentName').value;
+      const contact = document.getElementById('contactNo').value;
+      if(name && parent && contact){
+        document.getElementById('formMessage').innerHTML = '✅ Application submitted! Our team will contact you soon.';
+        admForm.reset();
+      } else {
+        document.getElementById('formMessage').innerHTML = '⚠️ Please fill required fields.';
+      }
+    });
+  }
+
+  // contact form simple alert
+  const contactForm = document.getElementById('contactFormSimple');
+  if(contactForm){
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('contactResponse').innerHTML = '📩 Thank you! We will get back to you shortly.';
+      contactForm.reset();
+    });
+  }
+
+  // smooth scroll for navbar links
+  document.querySelectorAll('.nav-link, .btn-apply-nav').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const hash = this.getAttribute('href');
+      if(hash && hash !== '#' && hash.startsWith('#')){
+        e.preventDefault();
+        const target = document.querySelector(hash);
+        if(target){
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    });
+  });
+  // Apply now from hero
+  document.querySelector('.btn-apply')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    document.querySelector('#admission').scrollIntoView({ behavior: 'smooth' });
+  });
+</script>
+</body>
+</html>
